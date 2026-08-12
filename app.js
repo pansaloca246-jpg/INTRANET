@@ -669,28 +669,28 @@ Components.AdminDashboard = {
       <div class="animate-fade-in-up">
         <!-- KPIs -->
         <div class="kpi-grid">
-          <div class="kpi-card kpi-card--primary">
+          <div class="kpi-card kpi-card--primary animate-fade-in-up delay-1">
             <div class="kpi-card__icon"><span class="material-symbols-outlined" style="font-size: 2rem; margin:0">school</span></div>
             <div class="kpi-card__content">
               <div class="kpi-card__value">${students.length}</div>
               <div class="kpi-card__label">Total Alumnos</div>
             </div>
           </div>
-          <div class="kpi-card kpi-card--info">
+          <div class="kpi-card kpi-card--info animate-fade-in-up delay-2">
             <div class="kpi-card__icon"><span class="material-symbols-outlined" style="font-size: 2rem; margin:0">person</span></div>
             <div class="kpi-card__content">
               <div class="kpi-card__value">${teachers.length}</div>
               <div class="kpi-card__label">Total Docentes</div>
             </div>
           </div>
-          <div class="kpi-card kpi-card--success">
+          <div class="kpi-card kpi-card--success animate-fade-in-up delay-3">
             <div class="kpi-card__icon"><span class="material-symbols-outlined" style="font-size: 2rem; margin:0">analytics</span></div>
             <div class="kpi-card__content">
               <div class="kpi-card__value">${attendancePercent}%</div>
               <div class="kpi-card__label">Asistencia Hoy</div>
             </div>
           </div>
-          <div class="kpi-card kpi-card--warning">
+          <div class="kpi-card kpi-card--warning animate-fade-in-up delay-4">
             <div class="kpi-card__icon"><span class="material-symbols-outlined" style="font-size: 2rem; margin:0">campaign</span></div>
             <div class="kpi-card__content">
               <div class="kpi-card__value">${announcements.length}</div>
@@ -1566,28 +1566,28 @@ Components.EstudianteDashboard = {
     container.innerHTML = `
       <div class="animate-fade-in-up">
         <div class="kpi-grid">
-          <div class="kpi-card kpi-card--primary">
+          <div class="kpi-card kpi-card--primary animate-fade-in-up delay-1">
             <div class="kpi-card__icon"><span class="material-symbols-outlined" style="font-size: 2rem; margin:0">trending_up</span></div>
             <div class="kpi-card__content">
               <div class="kpi-card__value">${avgGrade}</div>
               <div class="kpi-card__label">Promedio General</div>
             </div>
           </div>
-          <div class="kpi-card kpi-card--success">
+          <div class="kpi-card kpi-card--success animate-fade-in-up delay-2">
             <div class="kpi-card__icon"><span class="material-symbols-outlined" style="font-size: 2rem; margin:0">event_available</span></div>
             <div class="kpi-card__content">
               <div class="kpi-card__value">${attPct}%</div>
               <div class="kpi-card__label">Asistencia</div>
             </div>
           </div>
-          <div class="kpi-card kpi-card--info">
+          <div class="kpi-card kpi-card--info animate-fade-in-up delay-3">
             <div class="kpi-card__icon"><span class="material-symbols-outlined" style="font-size: 2rem; margin:0">book</span></div>
             <div class="kpi-card__content">
               <div class="kpi-card__value">${Config.SUBJECTS.length}</div>
               <div class="kpi-card__label">Materias</div>
             </div>
           </div>
-          <div class="kpi-card kpi-card--warning">
+          <div class="kpi-card kpi-card--warning animate-fade-in-up delay-4">
             <div class="kpi-card__icon"><span class="material-symbols-outlined" style="font-size: 2rem; margin:0">notifications</span></div>
             <div class="kpi-card__content">
               <div class="kpi-card__value">${myAnnouncements.length}</div>
