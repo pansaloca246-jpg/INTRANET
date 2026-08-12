@@ -526,7 +526,8 @@ Components.LoginView = {
 Components.Sidebar = {
   getNavItems(role) {
     const common = [
-      { icon: 'home', label: 'Dashboard', view: 'dashboard' }
+      { icon: 'home', label: 'Dashboard', view: 'dashboard' },
+      { icon: 'smart_toy', label: 'Asistente IA', view: 'ai-assistant' }
     ];
     const byRole = {
       admin: [
@@ -1847,6 +1848,216 @@ Components.AnnouncementFeed = {
   }
 };
 
+/* ── 7.16 ASISTENTE DE IA ────────────────────────────────── */
+const AIService = {
+  validarEntrada(texto) {
+    const t = (texto || '').trim();
+    if (t.length < 3) return 'La consulta debe tener al menos 3 caracteres.';
+    
+    // Validar repeticiones excesivas de caracteres sin sentido (ej: aaaaaa)
+    if (/(.)\1{4,}/.test(t)) {
+      return 'Por favor, introduce una pregunta clara y estructurada.';
+    }
+    return null;
+  },
+
+  // Simulación interactiva del System Prompt y motor semántico 100% cliente
+  async consultar(mensaje) {
+    return new Promise((resolve, reject) => {
+      // Simular retardo de red de 1 segundo para mostrar el loader
+      setTimeout(() => {
+        try {
+          const t = mensaje.toLowerCase().trim();
+
+          // Palabras clave para simular fallos de red o errores HTTP (para testing robusto)
+          if (t.includes('forzar_error_red')) {
+            throw new Error('Fallo de conexión de red simulado.');
+          }
+          if (t.includes('forzar_timeout')) {
+            return reject(new Error('Timeout de la solicitud (superado límite de 10s).'));
+          }
+
+          // System instruction: Si el usuario pregunta cosas irrelevantes
+          const noContextWords = ['receta', 'clima', 'chiste', 'deporte', 'futbol', 'código', 'javascript', 'crear app', 'tiempo', 'quien gano', 'politica'];
+          const greetings = ['hola', 'buenos dias', 'buenos días', 'buenas tardes', 'buenas noches', 'que tal', 'qué tal', 'saludos', 'hi', 'hello'];
+
+          const isGreeting = greetings.some(g => t === g || t.startsWith(g + ' ') || g.startsWith(t));
+          const isIrrelevant = !isGreeting && (noContextWords.some(w => t.includes(w)) || 
+                              (!t.includes('nota') && !t.includes('calificacion') && !t.includes('asistencia') && 
+                               !t.includes('usuario') && !t.includes('contraseña') && !t.includes('aviso') && 
+                               !t.includes('comunicado') && !t.includes('intranet') && !t.includes('ayuda') && 
+                               !t.includes('sesion') && !t.includes('cambiar') && !t.includes('menu') && 
+                               !t.includes('boleta') && !t.includes('docente') && !t.includes('tardanza') &&
+                               !t.includes('alumno')));
+
+          if (isIrrelevant) {
+            return resolve('Lo siento, solo puedo asistirte con consultas relacionadas a la intranet y herramientas internas.');
+          }
+
+          if (isGreeting) {
+            return resolve('¡Hola! Qué gusto saludarte. Soy tu Asistente Escolar de confianza. 😊\n\n¿En qué puedo orientarte hoy? Puedo ayudarte a:\n• 📊 Consultar o registrar **Calificaciones** (boletas, promedios).\n• 📅 Revisar o tomar **Asistencia** (porcentajes, retardos, justificaciones).\n• 📢 Publicar y ver **Avisos o Comunicados** oficiales.\n• 👤 Gestionar perfiles de **Usuarios** (si eres administrador).\n\n¿De qué módulo te gustaría obtener información?');
+          }
+
+          // Respuesta inteligente contextual basada en el rol de la intranet
+          if (t.includes('asistencia') || t.includes('tardanza') || t.includes('falta')) {
+            return resolve('Para consultar o justificar asistencias, dirígete al módulo **Control de Asistencia** en el menú lateral. Si eres estudiante, verás tu porcentaje y desglose diario en **Mi Asistencia**.');
+          }
+          if (t.includes('nota') || t.includes('calificacion') || t.includes('boleta') || t.includes('promedio')) {
+            return resolve('Las calificaciones se gestionan en el módulo **Calificaciones** (para docentes) o se visualizan en **Mi Boleta** (para estudiantes). El promedio general se calcula de forma automática.');
+          }
+          if (t.includes('usuario') || t.includes('contraseña') || t.includes('sesion') || t.includes('login')) {
+            return resolve('La gestión de usuarios y roles (RBAC) está disponible exclusivamente para el rol de Administrador en el panel **Gestión de Usuarios**. Los datos se persisten localmente de forma segura.');
+          }
+          if (t.includes('aviso') || t.includes('comunicado') || t.includes('anuncio') || t.includes('noticia')) {
+            return resolve('Puedes ver y filtrar avisos en la sección de **Avisos** en tu panel. Los docentes pueden publicar avisos académicos y los administradores anuncios institucionales generales.');
+          }
+
+          resolve('¡Hola! Soy el asistente de la Intranet. Puedo orientarte sobre cómo revisar tus calificaciones, registrar asistencias, ver comunicados oficiales o administrar usuarios de la plataforma. ¿En qué te puedo ayudar hoy?');
+        } catch (error) {
+          reject(error);
+        }
+      }, 1000);
+    });
+  }
+};
+
+Components.AIAssistant = {
+  _history: null,
+
+  render(container) {
+    // Si no hay historial en memoria, se inicializa con el saludo inicial guiado
+    if (!this._history) {
+      this._history = [
+        { sender: 'bot', text: '¡Hola! Soy el asistente oficial de la Intranet. Estoy aquí para resolver tus dudas sobre trámites, calificaciones, asistencia y herramientas de la plataforma.' }
+      ];
+    }
+
+    container.innerHTML = `
+      <div class="animate-fade-in-up">
+        <div class="card" style="display:flex; flex-direction:column; height: calc(100vh - var(--header-height) - var(--space-xl) - 70px);">
+          <div class="card__header" style="margin-bottom: var(--space-md)">
+            <h3 class="card__title">
+              <span class="material-symbols-outlined card__title-icon" aria-hidden="true">smart_toy</span>
+              Asistente de IA Escolar
+            </h3>
+            <button class="btn btn--secondary btn--sm" id="clear-chat-btn" title="Limpiar Conversación">
+              <span class="material-symbols-outlined" style="margin:0">delete</span>
+            </button>
+          </div>
+          
+          <!-- Area de chat -->
+          <div id="ai-chat-box" style="flex:1; overflow-y:auto; padding:var(--space-md); border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--bg-body); display:flex; flex-direction:column; gap:var(--space-md); margin-bottom:var(--space-md);">
+            ${this._history.map(msg => `
+              <div style="align-self: ${msg.sender === 'user' ? 'flex-end' : 'flex-start'}; max-width: 80%; background: ${msg.sender === 'user' ? 'var(--color-accent)' : 'var(--bg-surface)'}; color: ${msg.sender === 'user' ? 'white' : 'var(--text-primary)'}; padding: 0.75rem 1rem; border-radius: var(--radius-md); box-shadow: var(--shadow-xs); border: ${msg.sender === 'user' ? 'none' : '1px solid var(--border-color)'};">
+                <div style="font-size: var(--font-size-xs); font-weight: var(--font-weight-semibold); margin-bottom: 4px; color: ${msg.sender === 'user' ? 'rgba(255,255,255,0.85)' : 'var(--text-secondary)'}">
+                  ${msg.sender === 'user' ? 'Tú' : 'Asistente IA'}
+                </div>
+                <div style="font-size: var(--font-size-sm); line-height: 1.5; white-space: pre-wrap;">${UI.escapeHTML(msg.text)}</div>
+              </div>
+            `).join('')}
+            <div id="chat-loading-indicator" style="display:none; align-self: flex-start; background:var(--bg-surface); padding:0.75rem 1rem; border-radius:var(--radius-md); border:1px solid var(--border-color); box-shadow:var(--shadow-xs); align-items:center; gap:8px;">
+              <span class="material-symbols-outlined" style="animation: pulse 1s infinite">smart_toy</span>
+              <span style="font-size: var(--font-size-sm); color:var(--text-secondary)">Pensando...</span>
+            </div>
+          </div>
+
+          <!-- Formulario de envío -->
+          <form id="ai-chat-form" style="display:flex; gap:var(--space-sm);">
+            <input type="text" id="ai-chat-input" class="form-input" style="flex:1" placeholder="Escribe tu consulta sobre la intranet aquí..." autocomplete="off" required>
+            <button type="submit" id="ai-chat-send-btn" class="btn btn--primary" style="min-width: 100px;">
+              <span class="material-symbols-outlined">send</span> Enviar
+            </button>
+          </form>
+          <div id="ai-validation-error" style="color:var(--color-danger); font-size:var(--font-size-xs); margin-top:4px; display:none;"></div>
+        </div>
+      </div>`;
+
+    const chatBox = document.getElementById('ai-chat-box');
+    const chatForm = document.getElementById('ai-chat-form');
+    const chatInput = document.getElementById('ai-chat-input');
+    const sendBtn = document.getElementById('ai-chat-send-btn');
+    const errorEl = document.getElementById('ai-validation-error');
+    const loader = document.getElementById('chat-loading-indicator');
+
+    // Scroll to bottom
+    if (chatBox) chatBox.scrollTop = chatBox.scrollHeight;
+
+    // Handler de envío de mensajes
+    chatForm?.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const rawText = chatInput.value;
+      
+      // Sanitización básica (trim y sanitización contra inyección)
+      const cleanText = rawText.trim();
+      errorEl.style.display = 'none';
+
+      // 1. Filtrado Previo
+      const validationError = AIService.validarEntrada(cleanText);
+      if (validationError) {
+        errorEl.textContent = validationError;
+        errorEl.style.display = 'block';
+        return;
+      }
+
+      // Render user message in UI
+      this._history.push({ sender: 'user', text: cleanText });
+      
+      const userMsgHtml = `
+        <div style="align-self: flex-end; max-width: 80%; background: var(--color-accent); color: white; padding: 0.75rem 1rem; border-radius: var(--radius-md); box-shadow: var(--shadow-xs);">
+          <div style="font-size: var(--font-size-xs); font-weight: var(--font-weight-semibold); margin-bottom: 4px; color: rgba(255,255,255,0.85)">Tú</div>
+          <div style="font-size: var(--font-size-sm); line-height: 1.5; white-space: pre-wrap;">${UI.escapeHTML(cleanText)}</div>
+        </div>`;
+      
+      loader.insertAdjacentHTML('beforebegin', userMsgHtml);
+      chatInput.value = '';
+      if (chatBox) chatBox.scrollTop = chatBox.scrollHeight;
+
+      // 2. Estado de Carga (Spinner) y desactivación del botón
+      sendBtn.disabled = true;
+      chatInput.disabled = true;
+      loader.style.display = 'flex';
+      if (chatBox) chatBox.scrollTop = chatBox.scrollHeight;
+
+      try {
+        // 3. Consultar Servicio de IA con manejo de errores robusto
+        const botResponse = await AIService.consultar(cleanText);
+        
+        this._history.push({ sender: 'bot', text: botResponse });
+
+        const botMsgHtml = `
+          <div style="align-self: flex-start; max-width: 80%; background: var(--bg-surface); color: var(--text-primary); padding: 0.75rem 1rem; border-radius: var(--radius-md); box-shadow: var(--shadow-xs); border: 1px solid var(--border-color);">
+            <div style="font-size: var(--font-size-xs); font-weight: var(--font-weight-semibold); margin-bottom: 4px; color: var(--text-secondary)">Asistente IA</div>
+            <div style="font-size: var(--font-size-sm); line-height: 1.5; white-space: pre-wrap;">${UI.escapeHTML(botResponse)}</div>
+          </div>`;
+        
+        loader.insertAdjacentHTML('beforebegin', botMsgHtml);
+      } catch (err) {
+        // Manejo robusto de errores de red o timeout
+        const errorMsg = `Error: ${err.message || 'No se pudo contactar al servidor de IA.'}`;
+        const botErrorHtml = `
+          <div style="align-self: flex-start; max-width: 80%; background: #fee2e2; color: #b91c1c; padding: 0.75rem 1rem; border-radius: var(--radius-md); border: 1px solid #fca5a5;">
+            <div style="font-size: var(--font-size-xs); font-weight: var(--font-weight-semibold); margin-bottom: 4px;">Asistente IA (Error de Sistema)</div>
+            <div style="font-size: var(--font-size-sm); line-height: 1.5; white-space: pre-wrap;">${UI.escapeHTML(errorMsg)}</div>
+          </div>`;
+        loader.insertAdjacentHTML('beforebegin', botErrorHtml);
+      } finally {
+        // Reactivar controles
+        loader.style.display = 'none';
+        sendBtn.disabled = false;
+        chatInput.disabled = false;
+        chatInput.focus();
+        if (chatBox) chatBox.scrollTop = chatBox.scrollHeight;
+      }
+    });
+
+    // Limpiar chat
+    document.getElementById('clear-chat-btn')?.addEventListener('click', () => {
+      this._history = null;
+      this.render(container);
+    });
+  }
+};
+
 /* ════════════════════════════════════════════════════════════
    8. ROUTE REGISTRATION
    ════════════════════════════════════════════════════════════ */
@@ -1900,6 +2111,11 @@ function registerRoutes() {
   Router.register('feed', (container, user) => {
     if (user.role !== 'estudiante') { Router.navigate('dashboard'); return; }
     Components.AnnouncementFeed.render(container);
+  });
+
+  // AI Assistant route (available for all roles)
+  Router.register('ai-assistant', (container, user) => {
+    Components.AIAssistant.render(container);
   });
 }
 
