@@ -163,10 +163,22 @@ body {
   line-height: 1.6;
   color: var(--text-primary);
   background-color: var(--bg-body);
+
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   min-height: 100vh;
   transition: background-color var(--transition-slow), color var(--transition-slow);
+}
+
+/* ── Google Material Symbols Icon Alignment ───────────────── */
+.material-symbols-outlined {
+  vertical-align: middle;
+  font-size: 1.25rem;
+  margin-right: 0.35rem;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
 }
 
 img, svg { display: block; max-width: 100%; }

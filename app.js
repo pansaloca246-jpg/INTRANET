@@ -14,9 +14,9 @@ const Config = {
   THEME_KEY: 'intranet_theme',
 
   CREDENTIALS: [
-    { email: 'admin@escuela.edu',      password: 'admin123',      role: 'admin',      name: 'Administrador General', avatar: '👤' },
-    { email: 'docente@escuela.edu',     password: 'docente123',    role: 'docente',    name: 'Docente Ciencias A',     avatar: '👩‍🏫' },
-    { email: 'estudiante@escuela.edu',  password: 'estudiante123', role: 'estudiante', name: 'Estudiante Primaria 01',  avatar: '🎓' }
+    { email: 'admin@escuela.edu',      password: 'admin123',      role: 'admin',      name: 'Administrador General', avatar: 'admin_panel_settings' },
+    { email: 'docente@escuela.edu',     password: 'docente123',    role: 'docente',    name: 'Docente Ciencias A',     avatar: 'person' },
+    { email: 'estudiante@escuela.edu',  password: 'estudiante123', role: 'estudiante', name: 'Estudiante Primaria 01',  avatar: 'school' }
   ],
 
   SUBJECTS: ['Matemáticas', 'Ciencias Naturales', 'Lengua y Literatura', 'Historia', 'Inglés'],
@@ -74,16 +74,16 @@ const StorageService = {
     let uid = 1;
 
     // Admin
-    users.push({ id: uid++, name: 'Carlos Administrador', email: 'admin@escuela.edu', role: 'admin', status: 'active', avatar: '👤' });
+    users.push({ id: uid++, name: 'Administrador General', email: 'admin@escuela.edu', role: 'admin', status: 'active', avatar: 'admin_panel_settings' });
 
     // Teachers
     Config.TEACHER_NAMES.forEach(t => {
-      users.push({ id: uid++, name: t.name, email: t.name.toLowerCase().replace(/ /g, '.') + '@escuela.edu', role: 'docente', status: 'active', avatar: '👩‍🏫', subjects: t.subjects });
+      users.push({ id: uid++, name: t.name, email: t.name.toLowerCase().replace(/ /g, '.') + '@escuela.edu', role: 'docente', status: 'active', avatar: 'person', subjects: t.subjects });
     });
 
     // Students
     Config.STUDENT_NAMES.forEach(s => {
-      users.push({ id: uid++, name: s, email: s.toLowerCase().replace(/ /g, '.') + '@escuela.edu', role: 'estudiante', status: 'active', avatar: '🎓' });
+      users.push({ id: uid++, name: s, email: s.toLowerCase().replace(/ /g, '.') + '@escuela.edu', role: 'estudiante', status: 'active', avatar: 'school' });
     });
 
     this.set('users', users);
@@ -459,7 +459,7 @@ Components.LoginView = {
       <div class="login-wrapper">
         <div class="login-card" role="form" aria-labelledby="login-heading">
           <div class="login-card__logo">
-            <span class="login-card__logo-icon" aria-hidden="true">🎓</span>
+            <span class="material-symbols-outlined" style="font-size: 3.5rem; color: var(--color-primary); margin-bottom: 0.5rem;" aria-hidden="true">school</span>
             <h1 id="login-heading">Centro Estudiantil</h1>
             <p>Inicia sesión para acceder al portal</p>
           </div>
@@ -473,10 +473,12 @@ Components.LoginView = {
               <input type="password" id="login-password" class="form-input" placeholder="••••••••" required autocomplete="current-password" aria-required="true">
             </div>
             <div class="login-error" id="login-error" role="alert">Credenciales incorrectas. Intenta de nuevo.</div>
-            <button type="submit" class="btn btn--primary btn--block" id="login-submit-btn">Iniciar Sesión</button>
+            <button type="submit" class="btn btn--primary btn--block" id="login-submit-btn">
+              <span class="material-symbols-outlined" style="color: inherit; margin-right: 0.25rem;">login</span> Iniciar Sesión
+            </button>
           </form>
           <details class="login-credentials-help">
-            <summary>🔑 Credenciales de prueba</summary>
+            <summary><span class="material-symbols-outlined" style="font-size: 1.1rem;">vpn_key</span> Credenciales de prueba</summary>
             <table>
               <thead><tr><th>Rol</th><th>Email</th><th>Contraseña</th></tr></thead>
               <tbody>
@@ -524,23 +526,23 @@ Components.LoginView = {
 Components.Sidebar = {
   getNavItems(role) {
     const common = [
-      { icon: '🏠', label: 'Dashboard', view: 'dashboard' }
+      { icon: 'home', label: 'Dashboard', view: 'dashboard' }
     ];
     const byRole = {
       admin: [
-        { icon: '👥', label: 'Gestión de Usuarios', view: 'users' },
-        { icon: '📢', label: 'Comunicados', view: 'announcements' },
-        { icon: '📊', label: 'Métricas / KPIs', view: 'kpis' }
+        { icon: 'group', label: 'Gestión de Usuarios', view: 'users' },
+        { icon: 'campaign', label: 'Comunicados', view: 'announcements' },
+        { icon: 'analytics', label: 'Métricas / KPIs', view: 'kpis' }
       ],
       docente: [
-        { icon: '📋', label: 'Control de Asistencia', view: 'attendance' },
-        { icon: '📝', label: 'Calificaciones', view: 'gradebook' },
-        { icon: '📌', label: 'Tablón de Avisos', view: 'noticeboard' }
+        { icon: 'rule', label: 'Control de Asistencia', view: 'attendance' },
+        { icon: 'edit_document', label: 'Calificaciones', view: 'gradebook' },
+        { icon: 'assignment', label: 'Tablón de Avisos', view: 'noticeboard' }
       ],
       estudiante: [
-        { icon: '🎓', label: 'Mi Boleta', view: 'reportcard' },
-        { icon: '📅', label: 'Mi Asistencia', view: 'myattendance' },
-        { icon: '📢', label: 'Avisos', view: 'feed' }
+        { icon: 'badge', label: 'Mi Boleta', view: 'reportcard' },
+        { icon: 'calendar_month', label: 'Mi Asistencia', view: 'myattendance' },
+        { icon: 'notifications', label: 'Avisos', view: 'feed' }
       ]
     };
     return [...common, ...(byRole[role] || [])];
@@ -557,7 +559,7 @@ Components.Sidebar = {
 
     sidebar.innerHTML = `
       <div class="sidebar__brand">
-        <span class="sidebar__brand-icon" aria-hidden="true">🎓</span>
+        <span class="material-symbols-outlined sidebar__brand-icon" style="color: var(--color-secondary);" aria-hidden="true">school</span>
         <span class="sidebar__brand-text">Centro Estudiantil</span>
       </div>
       <nav class="sidebar__nav" aria-label="Navegación principal">
@@ -567,13 +569,15 @@ Components.Sidebar = {
                   data-view="${item.view}"
                   aria-current="${item.view === currentView ? 'page' : 'false'}"
                   id="nav-${item.view}">
-            <span class="sidebar__link-icon" aria-hidden="true">${item.icon}</span>
+            <span class="material-symbols-outlined sidebar__link-icon" aria-hidden="true">${item.icon}</span>
             <span>${item.label}</span>
           </button>
         `).join('')}
       </nav>
       <div class="sidebar__user-info">
-        <div class="sidebar__user-avatar" aria-hidden="true">${user.avatar}</div>
+        <div class="sidebar__user-avatar" aria-hidden="true">
+          <span class="material-symbols-outlined" style="margin:0; font-size:1.5rem; color:var(--text-sidebar)">${user.avatar}</span>
+        </div>
         <div class="sidebar__user-details">
           <div class="sidebar__user-name">${UI.escapeHTML(user.name)}</div>
           <div class="sidebar__user-role">${roleLabels[user.role] || user.role}</div>
@@ -608,21 +612,34 @@ Components.Header = {
 
     const currentView = State.get('currentView');
 
+    // Adapt dark/light toggle icon
+    const themeIcon = UI.getThemeIcon() === '☀️' ? 'light_mode' : 'dark_mode';
+
     header.innerHTML = `
       <div style="display:flex;align-items:center;gap:var(--space-sm)">
-        <button class="sidebar-toggle" id="sidebar-toggle-btn" aria-label="Abrir menú de navegación" aria-expanded="false">☰</button>
+        <button class="sidebar-toggle" id="sidebar-toggle-btn" aria-label="Abrir menú de navegación" aria-expanded="false">
+          <span class="material-symbols-outlined" style="margin:0">menu</span>
+        </button>
         <h2 class="app-header__title">${viewTitles[currentView] || 'Dashboard'}</h2>
       </div>
       <div class="app-header__actions">
-        <button class="theme-toggle" id="theme-toggle-btn" aria-label="Cambiar tema claro/oscuro" title="Cambiar tema">${UI.getThemeIcon()}</button>
+        <button class="theme-toggle" id="theme-toggle-btn" aria-label="Cambiar tema claro/oscuro" title="Cambiar tema">
+          <span class="material-symbols-outlined" style="margin:0">${themeIcon}</span>
+        </button>
         <button class="btn-logout" id="logout-btn" aria-label="Cerrar sesión">
-          <span aria-hidden="true">🚪</span>
+          <span class="material-symbols-outlined">logout</span>
           <span>Salir</span>
         </button>
       </div>`;
 
     document.getElementById('sidebar-toggle-btn').addEventListener('click', () => UI.toggleSidebar());
-    document.getElementById('theme-toggle-btn').addEventListener('click', () => UI.toggleTheme());
+    document.getElementById('theme-toggle-btn').addEventListener('click', () => {
+      UI.toggleTheme();
+      const themeIconSpan = document.querySelector('#theme-toggle-btn .material-symbols-outlined');
+      if (themeIconSpan) {
+        themeIconSpan.textContent = UI.getThemeIcon() === '☀️' ? 'light_mode' : 'dark_mode';
+      }
+    });
     document.getElementById('logout-btn').addEventListener('click', () => {
       AuthService.logout();
       UI.toast('Sesión cerrada correctamente', 'info');
@@ -653,28 +670,28 @@ Components.AdminDashboard = {
         <!-- KPIs -->
         <div class="kpi-grid">
           <div class="kpi-card kpi-card--primary">
-            <div class="kpi-card__icon">🎓</div>
+            <div class="kpi-card__icon"><span class="material-symbols-outlined" style="font-size: 2rem; margin:0">school</span></div>
             <div class="kpi-card__content">
               <div class="kpi-card__value">${students.length}</div>
               <div class="kpi-card__label">Total Alumnos</div>
             </div>
           </div>
           <div class="kpi-card kpi-card--info">
-            <div class="kpi-card__icon">👩‍🏫</div>
+            <div class="kpi-card__icon"><span class="material-symbols-outlined" style="font-size: 2rem; margin:0">person</span></div>
             <div class="kpi-card__content">
               <div class="kpi-card__value">${teachers.length}</div>
               <div class="kpi-card__label">Total Docentes</div>
             </div>
           </div>
           <div class="kpi-card kpi-card--success">
-            <div class="kpi-card__icon">📊</div>
+            <div class="kpi-card__icon"><span class="material-symbols-outlined" style="font-size: 2rem; margin:0">analytics</span></div>
             <div class="kpi-card__content">
               <div class="kpi-card__value">${attendancePercent}%</div>
               <div class="kpi-card__label">Asistencia Hoy</div>
             </div>
           </div>
           <div class="kpi-card kpi-card--warning">
-            <div class="kpi-card__icon">📢</div>
+            <div class="kpi-card__icon"><span class="material-symbols-outlined" style="font-size: 2rem; margin:0">campaign</span></div>
             <div class="kpi-card__content">
               <div class="kpi-card__value">${announcements.length}</div>
               <div class="kpi-card__label">Comunicados</div>
@@ -686,7 +703,7 @@ Components.AdminDashboard = {
         <div class="dashboard-grid dashboard-grid--2col">
           <div class="card">
             <div class="card__header">
-              <h3 class="card__title"><span class="card__title-icon" aria-hidden="true">👥</span> Usuarios Recientes</h3>
+              <h3 class="card__title"><span class="material-symbols-outlined card__title-icon" aria-hidden="true">group</span> Usuarios Recientes</h3>
               <button class="btn btn--primary btn--sm" id="admin-goto-users">Ver todos</button>
             </div>
             <div class="table-wrapper">
@@ -706,7 +723,7 @@ Components.AdminDashboard = {
           </div>
           <div class="card">
             <div class="card__header">
-              <h3 class="card__title"><span class="card__title-icon" aria-hidden="true">📢</span> Últimos Comunicados</h3>
+              <h3 class="card__title"><span class="material-symbols-outlined card__title-icon" aria-hidden="true">campaign</span> Últimos Comunicados</h3>
               <button class="btn btn--primary btn--sm" id="admin-goto-announcements">Crear nuevo</button>
             </div>
             ${announcements.slice(0, 4).map(a => `
@@ -745,12 +762,14 @@ Components.UserManager = {
       <div class="animate-fade-in-up">
         <div class="card">
           <div class="card__header">
-            <h3 class="card__title"><span class="card__title-icon" aria-hidden="true">👥</span> Gestión de Usuarios</h3>
-            <button class="btn btn--primary btn--sm" id="add-user-btn">➕ Nuevo Usuario</button>
+            <h3 class="card__title"><span class="material-symbols-outlined card__title-icon" aria-hidden="true">group</span> Gestión de Usuarios</h3>
+            <button class="btn btn--primary btn--sm" id="add-user-btn">
+              <span class="material-symbols-outlined">person_add</span> Nuevo Usuario
+            </button>
           </div>
           <div class="filter-bar">
             <div class="search-wrapper">
-              <span class="search-wrapper__icon" aria-hidden="true">🔍</span>
+              <span class="material-symbols-outlined search-wrapper__icon" aria-hidden="true">search</span>
               <input type="search" class="form-input" id="user-search" placeholder="Buscar por nombre o email…" value="${UI.escapeHTML(this._filter)}" style="padding-left:2.5rem" aria-label="Buscar usuario">
             </div>
             <select class="form-select" id="user-role-filter" aria-label="Filtrar por rol" style="max-width:180px">
@@ -761,7 +780,7 @@ Components.UserManager = {
             </select>
           </div>
           ${filtered.length === 0 ? `
-            <div class="empty-state"><div class="empty-state__icon">🔍</div><div class="empty-state__text">No se encontraron usuarios</div></div>
+            <div class="empty-state"><div class="material-symbols-outlined empty-state__icon">search</div><div class="empty-state__text">No se encontraron usuarios</div></div>
           ` : `
           <div class="table-wrapper">
             <table class="data-table" aria-label="Lista de usuarios">
@@ -790,7 +809,9 @@ Components.UserManager = {
                     </td>
                     <td>
                       <div style="display:flex;gap:var(--space-xs)">
-                        <button class="btn btn--secondary btn--sm" data-edit-user="${u.id}" aria-label="Editar usuario ${UI.escapeHTML(u.name)}">✏️</button>
+                        <button class="btn btn--secondary btn--sm btn--icon" data-edit-user="${u.id}" aria-label="Editar usuario ${UI.escapeHTML(u.name)}" title="Editar">
+                          <span class="material-symbols-outlined" style="margin:0">edit</span>
+                        </button>
                       </div>
                     </td>
                   </tr>
@@ -914,7 +935,7 @@ Components.AnnouncementCreator = {
       <div class="animate-fade-in-up">
         <div class="card" style="margin-bottom:var(--space-lg)">
           <div class="card__header">
-            <h3 class="card__title"><span class="card__title-icon" aria-hidden="true">📝</span> Crear Comunicado</h3>
+            <h3 class="card__title"><span class="material-symbols-outlined card__title-icon" aria-hidden="true">edit_note</span> Crear Comunicado</h3>
           </div>
           <form id="announcement-form" class="login-form">
             <div class="form-group">
@@ -943,16 +964,18 @@ Components.AnnouncementCreator = {
                 </select>
               </div>
             </div>
-            <button type="submit" class="btn btn--primary">📢 Publicar comunicado</button>
+            <button type="submit" class="btn btn--primary">
+              <span class="material-symbols-outlined">send</span> Publicar comunicado
+            </button>
           </form>
         </div>
 
         <div class="card">
           <div class="card__header">
-            <h3 class="card__title"><span class="card__title-icon" aria-hidden="true">📋</span> Comunicados Publicados (${announcements.length})</h3>
+            <h3 class="card__title"><span class="material-symbols-outlined card__title-icon" aria-hidden="true">campaign</span> Comunicados Publicados (${announcements.length})</h3>
           </div>
           ${announcements.length === 0 ? `
-            <div class="empty-state"><div class="empty-state__icon">📢</div><div class="empty-state__text">No hay comunicados publicados</div></div>
+            <div class="empty-state"><div class="material-symbols-outlined empty-state__icon">campaign</div><div class="empty-state__text">No hay comunicados publicados</div></div>
           ` : announcements.map(a => `
             <div style="display:flex;justify-content:space-between;align-items:flex-start;padding:var(--space-md) 0;border-bottom:1px solid var(--border-color)">
               <div style="flex:1">
@@ -964,7 +987,9 @@ Components.AnnouncementCreator = {
                 <div style="font-size:var(--font-size-sm);color:var(--text-secondary);margin:0 0 4px">${UI.parseMarkdown(a.content)}</div>
                 <span style="font-size:var(--font-size-xs);color:var(--text-tertiary)">${UI.formatDate(a.date)} · ${UI.escapeHTML(a.author || 'Admin')}</span>
               </div>
-              <button class="btn btn--danger btn--sm btn--icon" data-delete-ann="${a.id}" aria-label="Eliminar comunicado" title="Eliminar">🗑️</button>
+              <button class="btn btn--danger btn--sm btn--icon" data-delete-ann="${a.id}" aria-label="Eliminar comunicado" title="Eliminar">
+                <span class="material-symbols-outlined" style="margin:0">delete</span>
+              </button>
             </div>
           `).join('')}
         </div>
@@ -1036,28 +1061,28 @@ Components.KPIs = {
       <div class="animate-fade-in-up">
         <div class="kpi-grid">
           <div class="kpi-card kpi-card--primary">
-            <div class="kpi-card__icon">🎓</div>
+            <div class="kpi-card__icon"><span class="material-symbols-outlined" style="font-size: 2rem; margin:0">school</span></div>
             <div class="kpi-card__content">
               <div class="kpi-card__value">${students.length}</div>
               <div class="kpi-card__label">Alumnos Registrados</div>
             </div>
           </div>
           <div class="kpi-card kpi-card--info">
-            <div class="kpi-card__icon">👩‍🏫</div>
+            <div class="kpi-card__icon"><span class="material-symbols-outlined" style="font-size: 2rem; margin:0">person</span></div>
             <div class="kpi-card__content">
               <div class="kpi-card__value">${teachers.length}</div>
               <div class="kpi-card__label">Docentes</div>
             </div>
           </div>
           <div class="kpi-card kpi-card--success">
-            <div class="kpi-card__icon">📊</div>
+            <div class="kpi-card__icon"><span class="material-symbols-outlined" style="font-size: 2rem; margin:0">analytics</span></div>
             <div class="kpi-card__content">
               <div class="kpi-card__value">${attendancePct}%</div>
               <div class="kpi-card__label">Asistencia Hoy</div>
             </div>
           </div>
           <div class="kpi-card kpi-card--warning">
-            <div class="kpi-card__icon">📈</div>
+            <div class="kpi-card__icon"><span class="material-symbols-outlined" style="font-size: 2rem; margin:0">trending_up</span></div>
             <div class="kpi-card__content">
               <div class="kpi-card__value">${avgGrade}</div>
               <div class="kpi-card__label">Promedio General</div>
@@ -1068,7 +1093,7 @@ Components.KPIs = {
         <div class="dashboard-grid dashboard-grid--2col">
           <div class="card">
             <div class="card__header">
-              <h3 class="card__title"><span class="card__title-icon" aria-hidden="true">📋</span> Distribución de Asistencia Global</h3>
+              <h3 class="card__title"><span class="material-symbols-outlined card__title-icon" aria-hidden="true">event_available</span> Distribución de Asistencia Global</h3>
             </div>
             <div class="stat-grid">
               <div class="stat-card">
@@ -1100,7 +1125,7 @@ Components.KPIs = {
 
           <div class="card">
             <div class="card__header">
-              <h3 class="card__title"><span class="card__title-icon" aria-hidden="true">📊</span> Resumen del Centro</h3>
+              <h3 class="card__title"><span class="material-symbols-outlined card__title-icon" aria-hidden="true">analytics</span> Resumen del Centro</h3>
             </div>
             <div class="table-wrapper">
               <table class="data-table" aria-label="Resumen del centro">
@@ -1138,28 +1163,28 @@ Components.DocenteDashboard = {
       <div class="animate-fade-in-up">
         <div class="kpi-grid">
           <div class="kpi-card kpi-card--primary">
-            <div class="kpi-card__icon">👨‍🎓</div>
+            <div class="kpi-card__icon"><span class="material-symbols-outlined" style="font-size: 2rem; margin:0">school</span></div>
             <div class="kpi-card__content">
               <div class="kpi-card__value">${students.length}</div>
               <div class="kpi-card__label">Mis Alumnos</div>
             </div>
           </div>
           <div class="kpi-card kpi-card--success">
-            <div class="kpi-card__icon">✅</div>
+            <div class="kpi-card__icon"><span class="material-symbols-outlined" style="font-size: 2rem; margin:0">fact_check</span></div>
             <div class="kpi-card__content">
               <div class="kpi-card__value">${todayPresent}/${todayTotal || '—'}</div>
               <div class="kpi-card__label">Asistencia Hoy</div>
             </div>
           </div>
           <div class="kpi-card kpi-card--info">
-            <div class="kpi-card__icon">📝</div>
+            <div class="kpi-card__icon"><span class="material-symbols-outlined" style="font-size: 2rem; margin:0">edit_note</span></div>
             <div class="kpi-card__content">
               <div class="kpi-card__value">${grades.length}</div>
               <div class="kpi-card__label">Calificaciones</div>
             </div>
           </div>
           <div class="kpi-card kpi-card--warning">
-            <div class="kpi-card__icon">📌</div>
+            <div class="kpi-card__icon"><span class="material-symbols-outlined" style="font-size: 2rem; margin:0">assignment</span></div>
             <div class="kpi-card__content">
               <div class="kpi-card__value">${notices.length}</div>
               <div class="kpi-card__label">Avisos Internos</div>
@@ -1169,23 +1194,29 @@ Components.DocenteDashboard = {
         <div class="dashboard-grid dashboard-grid--2col">
           <div class="card">
             <div class="card__header">
-              <h3 class="card__title"><span class="card__title-icon">📋</span> Acceso rápido</h3>
+              <h3 class="card__title"><span class="material-symbols-outlined card__title-icon">lists</span> Acceso rápido</h3>
             </div>
             <div style="display:flex;flex-direction:column;gap:var(--space-sm)">
-              <button class="btn btn--primary btn--block" id="doc-goto-attendance">📋 Tomar Asistencia</button>
-              <button class="btn btn--secondary btn--block" id="doc-goto-gradebook">📝 Registrar Calificaciones</button>
-              <button class="btn btn--secondary btn--block" id="doc-goto-noticeboard">📌 Tablón de Avisos</button>
+              <button class="btn btn--primary btn--block" id="doc-goto-attendance">
+                <span class="material-symbols-outlined">rule</span> Tomar Asistencia
+              </button>
+              <button class="btn btn--secondary btn--block" id="doc-goto-gradebook">
+                <span class="material-symbols-outlined">edit_document</span> Registrar Calificaciones
+              </button>
+              <button class="btn btn--secondary btn--block" id="doc-goto-noticeboard">
+                <span class="material-symbols-outlined">assignment</span> Tablón de Avisos
+              </button>
             </div>
           </div>
           <div class="card">
             <div class="card__header">
-              <h3 class="card__title"><span class="card__title-icon">📌</span> Últimos Avisos</h3>
+              <h3 class="card__title"><span class="material-symbols-outlined card__title-icon">assignment</span> Últimos Avisos</h3>
             </div>
-            ${notices.length === 0 ? '<div class="empty-state"><div class="empty-state__icon">📌</div><div class="empty-state__text">Sin avisos recientes</div></div>' :
+            ${notices.length === 0 ? '<div class="empty-state"><div class="material-symbols-outlined empty-state__icon">assignment</div><div class="empty-state__text">Sin avisos recientes</div></div>' :
       notices.slice(0, 3).map(n => `
               <div style="padding:var(--space-sm) 0;border-bottom:1px solid var(--border-color)">
                 <strong style="font-size:var(--font-size-sm)">${UI.escapeHTML(n.title)}</strong>
-                <p style="font-size:var(--font-size-xs);color:var(--text-secondary);margin:4px 0 0">${UI.escapeHTML(n.content).substring(0, 100)}…</p>
+                <div style="font-size:var(--font-size-xs);color:var(--text-secondary);margin:4px 0 0">${UI.escapeHTML(n.content).substring(0, 100)}…</div>
               </div>
             `).join('')}
           </div>
@@ -1219,7 +1250,7 @@ Components.AttendanceTracker = {
       <div class="animate-fade-in-up">
         <div class="card">
           <div class="card__header">
-            <h3 class="card__title"><span class="card__title-icon" aria-hidden="true">📋</span> Control de Asistencia Diaria</h3>
+            <h3 class="card__title"><span class="material-symbols-outlined card__title-icon" aria-hidden="true">rule</span> Control de Asistencia Diaria</h3>
           </div>
           <div class="filter-bar">
             <div class="form-group">
@@ -1233,17 +1264,17 @@ Components.AttendanceTracker = {
               <input class="form-input" type="date" id="att-date" value="${this._date}">
             </div>
           </div>
-          ${students.length === 0 ? `<div class="empty-state"><div class="empty-state__icon">👨‍🎓</div><div class="empty-state__text">No hay alumnos registrados</div></div>` : `
+          ${students.length === 0 ? `<div class="empty-state"><div class="material-symbols-outlined empty-state__icon">school</div><div class="empty-state__text">No hay alumnos registrados</div></div>` : `
           <div class="table-wrapper">
             <table class="data-table" id="attendance-table" aria-label="Tabla de asistencia">
               <thead>
                 <tr>
                   <th>#</th>
                   <th>Alumno</th>
-                  <th>Presente ✅</th>
-                  <th>Ausente ❌</th>
-                  <th>Tardanza ⏰</th>
-                  <th>Justificado 📋</th>
+                  <th>Presente</th>
+                  <th>Ausente</th>
+                  <th>Tardanza</th>
+                  <th>Justificado</th>
                 </tr>
               </thead>
               <tbody>
@@ -1256,7 +1287,11 @@ Components.AttendanceTracker = {
                     ${['presente', 'ausente', 'tardanza', 'justificado'].map(status => `
                       <td style="text-align:center">
                         <input type="radio" class="attendance-radio" name="att-${s.id}" id="att-${s.id}-${status}" value="${status}" ${current === status ? 'checked' : ''}>
-                        <label for="att-${s.id}-${status}" class="attendance-radio-label" title="${status}">${status === 'presente' ? '✅' : status === 'ausente' ? '❌' : status === 'tardanza' ? '⏰' : '📋'}</label>
+                        <label for="att-${s.id}-${status}" class="attendance-radio-label" title="${status}">
+                          <span class="material-symbols-outlined" style="margin:0; font-size:1.1rem;">
+                            ${status === 'presente' ? 'check_circle' : status === 'ausente' ? 'cancel' : status === 'tardanza' ? 'schedule' : 'assignment'}
+                          </span>
+                        </label>
                       </td>
                     `).join('')}
                   </tr>`;
@@ -1265,7 +1300,9 @@ Components.AttendanceTracker = {
             </table>
           </div>
           <div style="margin-top:var(--space-lg);display:flex;justify-content:flex-end">
-            <button class="btn btn--primary" id="save-attendance-btn">💾 Guardar Asistencia</button>
+            <button class="btn btn--primary" id="save-attendance-btn">
+              <span class="material-symbols-outlined">save</span> Guardar Asistencia
+            </button>
           </div>
           `}
         </div>
@@ -1337,7 +1374,7 @@ Components.GradeBook = {
       <div class="animate-fade-in-up">
         <div class="card">
           <div class="card__header">
-            <h3 class="card__title"><span class="card__title-icon" aria-hidden="true">📝</span> Registro de Calificaciones</h3>
+            <h3 class="card__title"><span class="material-symbols-outlined card__title-icon" aria-hidden="true">edit_document</span> Registro de Calificaciones</h3>
           </div>
           <div class="filter-bar">
             <div class="form-group">
@@ -1353,7 +1390,7 @@ Components.GradeBook = {
               </select>
             </div>
           </div>
-          ${students.length === 0 ? `<div class="empty-state"><div class="empty-state__icon">📝</div><div class="empty-state__text">No hay alumnos registrados</div></div>` : `
+          ${students.length === 0 ? `<div class="empty-state"><div class="material-symbols-outlined empty-state__icon">edit_document</div><div class="empty-state__text">No hay alumnos registrados</div></div>` : `
           <div class="table-wrapper">
             <table class="data-table" id="gradebook-table" aria-label="Tabla de calificaciones">
               <thead>
@@ -1383,7 +1420,9 @@ Components.GradeBook = {
             </table>
           </div>
           <div style="margin-top:var(--space-lg);display:flex;justify-content:flex-end">
-            <button class="btn btn--primary" id="save-grades-btn">💾 Guardar Calificaciones</button>
+            <button class="btn btn--primary" id="save-grades-btn">
+              <span class="material-symbols-outlined">save</span> Guardar Calificaciones
+            </button>
           </div>
           `}
         </div>
@@ -1434,7 +1473,7 @@ Components.NoticeBoard = {
       <div class="animate-fade-in-up">
         <div class="card" style="margin-bottom:var(--space-lg)">
           <div class="card__header">
-            <h3 class="card__title"><span class="card__title-icon" aria-hidden="true">📌</span> Publicar Aviso Académico</h3>
+            <h3 class="card__title"><span class="material-symbols-outlined card__title-icon" aria-hidden="true">assignment</span> Publicar Aviso Académico</h3>
           </div>
           <form id="notice-form" class="login-form">
             <div class="form-group">
@@ -1445,14 +1484,16 @@ Components.NoticeBoard = {
               <label class="form-label" for="notice-content">Contenido</label>
               <textarea class="form-input form-textarea" id="notice-content" required placeholder="Detalle del aviso…"></textarea>
             </div>
-            <button type="submit" class="btn btn--primary">📌 Publicar Aviso</button>
+            <button type="submit" class="btn btn--primary">
+              <span class="material-symbols-outlined">send</span> Publicar Aviso
+            </button>
           </form>
         </div>
         <div class="card">
           <div class="card__header">
-            <h3 class="card__title"><span class="card__title-icon" aria-hidden="true">📋</span> Tablón de Avisos (${notices.length})</h3>
+            <h3 class="card__title"><span class="material-symbols-outlined card__title-icon" aria-hidden="true">assignment</span> Tablón de Avisos (${notices.length})</h3>
           </div>
-          ${notices.length === 0 ? `<div class="empty-state"><div class="empty-state__icon">📌</div><div class="empty-state__text">No hay avisos publicados</div></div>` :
+          ${notices.length === 0 ? `<div class="empty-state"><div class="material-symbols-outlined empty-state__icon">assignment</div><div class="empty-state__text">No hay avisos publicados</div></div>` :
       notices.map(n => `
             <div style="padding:var(--space-md) 0;border-bottom:1px solid var(--border-color);display:flex;justify-content:space-between;align-items:flex-start">
               <div>
@@ -1460,7 +1501,9 @@ Components.NoticeBoard = {
                 <div style="font-size:var(--font-size-sm);color:var(--text-secondary);margin:4px 0 0">${UI.parseMarkdown(n.content)}</div>
                 <span style="font-size:var(--font-size-xs);color:var(--text-tertiary)">${UI.formatDate(n.date)} · ${UI.escapeHTML(n.author || 'Docente')}</span>
               </div>
-              <button class="btn btn--danger btn--sm btn--icon" data-delete-notice="${n.id}" aria-label="Eliminar aviso" title="Eliminar">🗑️</button>
+              <button class="btn btn--danger btn--sm btn--icon" data-delete-notice="${n.id}" aria-label="Eliminar aviso" title="Eliminar">
+                <span class="material-symbols-outlined" style="margin:0">delete</span>
+              </button>
             </div>
           `).join('')}
         </div>
@@ -1524,28 +1567,28 @@ Components.EstudianteDashboard = {
       <div class="animate-fade-in-up">
         <div class="kpi-grid">
           <div class="kpi-card kpi-card--primary">
-            <div class="kpi-card__icon">📈</div>
+            <div class="kpi-card__icon"><span class="material-symbols-outlined" style="font-size: 2rem; margin:0">trending_up</span></div>
             <div class="kpi-card__content">
               <div class="kpi-card__value">${avgGrade}</div>
               <div class="kpi-card__label">Promedio General</div>
             </div>
           </div>
           <div class="kpi-card kpi-card--success">
-            <div class="kpi-card__icon">✅</div>
+            <div class="kpi-card__icon"><span class="material-symbols-outlined" style="font-size: 2rem; margin:0">event_available</span></div>
             <div class="kpi-card__content">
               <div class="kpi-card__value">${attPct}%</div>
               <div class="kpi-card__label">Asistencia</div>
             </div>
           </div>
           <div class="kpi-card kpi-card--info">
-            <div class="kpi-card__icon">📚</div>
+            <div class="kpi-card__icon"><span class="material-symbols-outlined" style="font-size: 2rem; margin:0">book</span></div>
             <div class="kpi-card__content">
               <div class="kpi-card__value">${Config.SUBJECTS.length}</div>
               <div class="kpi-card__label">Materias</div>
             </div>
           </div>
           <div class="kpi-card kpi-card--warning">
-            <div class="kpi-card__icon">📢</div>
+            <div class="kpi-card__icon"><span class="material-symbols-outlined" style="font-size: 2rem; margin:0">notifications</span></div>
             <div class="kpi-card__content">
               <div class="kpi-card__value">${myAnnouncements.length}</div>
               <div class="kpi-card__label">Avisos</div>
@@ -1555,17 +1598,23 @@ Components.EstudianteDashboard = {
         <div class="dashboard-grid dashboard-grid--2col">
           <div class="card">
             <div class="card__header">
-              <h3 class="card__title"><span class="card__title-icon">🎓</span> Acceso rápido</h3>
+              <h3 class="card__title"><span class="material-symbols-outlined card__title-icon">lists</span> Acceso rápido</h3>
             </div>
             <div style="display:flex;flex-direction:column;gap:var(--space-sm)">
-              <button class="btn btn--primary btn--block" id="est-goto-reportcard">🎓 Ver Mi Boleta</button>
-              <button class="btn btn--secondary btn--block" id="est-goto-attendance">📅 Mi Asistencia</button>
-              <button class="btn btn--secondary btn--block" id="est-goto-feed">📢 Avisos</button>
+              <button class="btn btn--primary btn--block" id="est-goto-reportcard">
+                <span class="material-symbols-outlined">badge</span> Ver Mi Boleta
+              </button>
+              <button class="btn btn--secondary btn--block" id="est-goto-attendance">
+                <span class="material-symbols-outlined">calendar_month</span> Mi Asistencia
+              </button>
+              <button class="btn btn--secondary btn--block" id="est-goto-feed">
+                <span class="material-symbols-outlined">notifications</span> Avisos
+              </button>
             </div>
           </div>
           <div class="card">
             <div class="card__header">
-              <h3 class="card__title"><span class="card__title-icon">📢</span> Últimos Avisos</h3>
+              <h3 class="card__title"><span class="material-symbols-outlined card__title-icon">campaign</span> Últimos Avisos</h3>
             </div>
             ${myAnnouncements.slice(0, 3).map(a => `
               <div style="padding:var(--space-sm) 0;border-bottom:1px solid var(--border-color)">
@@ -1611,7 +1660,7 @@ Components.ReportCard = {
       <div class="animate-fade-in-up">
         <div class="card">
           <div class="card__header">
-            <h3 class="card__title"><span class="card__title-icon" aria-hidden="true">🎓</span> Boleta de Calificaciones</h3>
+            <h3 class="card__title"><span class="material-symbols-outlined card__title-icon" aria-hidden="true">badge</span> Boleta de Calificaciones</h3>
             <div style="text-align:right">
               <div style="font-size:var(--font-size-xs);color:var(--text-secondary)">Promedio General</div>
               <div style="font-size:var(--font-size-2xl);font-weight:var(--font-weight-bold);color:${overallAvg !== '—' && parseFloat(overallAvg) >= 60 ? 'var(--color-success)' : 'var(--color-danger)'}">${overallAvg}</div>
@@ -1638,7 +1687,7 @@ Components.ReportCard = {
                     <td style="font-weight:var(--font-weight-medium)">${subject}</td>
                     ${periodGrades.map(g => `<td style="text-align:center;font-weight:var(--font-weight-semibold)">${g !== undefined ? g : '—'}</td>`).join('')}
                     <td style="text-align:center;font-weight:var(--font-weight-bold);color:${passed ? 'var(--color-success)' : avg !== '—' ? 'var(--color-danger)' : 'var(--text-tertiary)'}">${avg}</td>
-                    <td style="text-align:center">${avg !== '—' ? `<span class="badge badge--${passed ? 'success' : 'danger'}">${passed ? '✅ Aprobado' : '❌ Reprobado'}</span>` : '<span class="badge badge--primary">Pendiente</span>'}</td>
+                    <td style="text-align:center">${avg !== '—' ? `<span class="badge badge--${passed ? 'success' : 'danger'}">${passed ? 'Aprobado' : 'Reprobado'}</span>` : '<span class="badge badge--primary">Pendiente</span>'}</td>
                   </tr>`;
     }).join('')}
               </tbody>
@@ -1679,7 +1728,7 @@ Components.AttendanceHistory = {
       <div class="animate-fade-in-up">
         <div class="card" style="margin-bottom:var(--space-lg)">
           <div class="card__header">
-            <h3 class="card__title"><span class="card__title-icon" aria-hidden="true">📅</span> Resumen de Asistencia</h3>
+            <h3 class="card__title"><span class="material-symbols-outlined card__title-icon" aria-hidden="true">calendar_month</span> Resumen de Asistencia</h3>
           </div>
           <div style="text-align:center;margin-bottom:var(--space-lg)">
             <div style="font-size:var(--font-size-3xl);font-weight:var(--font-weight-bold);color:var(--color-${progressClass})">${pct}%</div>
@@ -1691,28 +1740,28 @@ Components.AttendanceHistory = {
           <div class="stat-grid">
             <div class="stat-card">
               <div class="stat-card__value" style="color:var(--color-success)">${present}</div>
-              <div class="stat-card__label">✅ Presentes</div>
+              <div class="stat-card__label">Presentes</div>
             </div>
             <div class="stat-card">
               <div class="stat-card__value" style="color:var(--color-danger)">${absent}</div>
-              <div class="stat-card__label">❌ Ausentes</div>
+              <div class="stat-card__label">Ausentes</div>
             </div>
             <div class="stat-card">
               <div class="stat-card__value" style="color:var(--color-warning)">${late}</div>
-              <div class="stat-card__label">⏰ Tardanzas</div>
+              <div class="stat-card__label">Tardanzas</div>
             </div>
             <div class="stat-card">
               <div class="stat-card__value" style="color:var(--color-info)">${justified}</div>
-              <div class="stat-card__label">📋 Justificados</div>
+              <div class="stat-card__label">Justificados</div>
             </div>
           </div>
         </div>
 
         <div class="card">
           <div class="card__header">
-            <h3 class="card__title"><span class="card__title-icon" aria-hidden="true">📋</span> Detalle por Fecha</h3>
+            <h3 class="card__title"><span class="material-symbols-outlined card__title-icon" aria-hidden="true">lists</span> Detalle por Fecha</h3>
           </div>
-          ${sortedDates.length === 0 ? `<div class="empty-state"><div class="empty-state__icon">📅</div><div class="empty-state__text">Sin registros de asistencia</div></div>` : `
+          ${sortedDates.length === 0 ? `<div class="empty-state"><div class="material-symbols-outlined empty-state__icon">calendar_today</div><div class="empty-state__text">Sin registros de asistencia</div></div>` : `
           <div class="table-wrapper" style="max-height:400px;overflow-y:auto">
             <table class="data-table" aria-label="Detalle de asistencia por fecha">
               <thead>
@@ -1728,7 +1777,11 @@ Components.AttendanceHistory = {
                     <tr>
                       <td>${UI.formatDateShort(a.date)}</td>
                       <td>${UI.escapeHTML(a.subject)}</td>
-                      <td><span class="badge badge--${a.status === 'presente' ? 'success' : a.status === 'ausente' ? 'danger' : a.status === 'tardanza' ? 'warning' : 'info'}">${a.status === 'presente' ? '✅ Presente' : a.status === 'ausente' ? '❌ Ausente' : a.status === 'tardanza' ? '⏰ Tardanza' : '📋 Justificado'}</span></td>
+                      <td>
+                        <span class="badge badge--${a.status === 'presente' ? 'success' : a.status === 'ausente' ? 'danger' : a.status === 'tardanza' ? 'warning' : 'info'}">
+                          ${a.status === 'presente' ? 'Presente' : a.status === 'ausente' ? 'Ausente' : a.status === 'tardanza' ? 'Tardanza' : 'Justificado'}
+                        </span>
+                      </td>
                     </tr>
                   `).join('')
     ).join('')}
@@ -1756,22 +1809,22 @@ Components.AnnouncementFeed = {
       <div class="animate-fade-in-up">
         <div class="card" style="margin-bottom:var(--space-lg)">
           <div class="card__header">
-            <h3 class="card__title"><span class="card__title-icon" aria-hidden="true">📢</span> Avisos Institucionales</h3>
+            <h3 class="card__title"><span class="material-symbols-outlined card__title-icon" aria-hidden="true">campaign</span> Avisos Institucionales</h3>
           </div>
           <div class="tabs" role="tablist" aria-label="Filtrar por prioridad">
             <button class="tab-btn${this._filter === 'all' ? ' active' : ''}" data-filter="all" role="tab" aria-selected="${this._filter === 'all'}">Todos</button>
-            <button class="tab-btn${this._filter === 'alta' ? ' active' : ''}" data-filter="alta" role="tab" aria-selected="${this._filter === 'alta'}">🔴 Alta</button>
-            <button class="tab-btn${this._filter === 'media' ? ' active' : ''}" data-filter="media" role="tab" aria-selected="${this._filter === 'media'}">⚠️ Media</button>
-            <button class="tab-btn${this._filter === 'info' ? ' active' : ''}" data-filter="info" role="tab" aria-selected="${this._filter === 'info'}">ℹ️ Info</button>
+            <button class="tab-btn${this._filter === 'alta' ? ' active' : ''}" data-filter="alta" role="tab" aria-selected="${this._filter === 'alta'}">Alta</button>
+            <button class="tab-btn${this._filter === 'media' ? ' active' : ''}" data-filter="media" role="tab" aria-selected="${this._filter === 'media'}">Media</button>
+            <button class="tab-btn${this._filter === 'info' ? ' active' : ''}" data-filter="info" role="tab" aria-selected="${this._filter === 'info'}">Info</button>
           </div>
-          ${filtered.length === 0 ? `<div class="empty-state"><div class="empty-state__icon">📢</div><div class="empty-state__text">No hay avisos con este filtro</div></div>` : `
+          ${filtered.length === 0 ? `<div class="empty-state"><div class="material-symbols-outlined empty-state__icon">campaign</div><div class="empty-state__text">No hay avisos con este filtro</div></div>` : `
           <div class="timeline">
             ${filtered.map(a => `
               <div class="timeline__item">
                 <div class="timeline__dot timeline__dot--${a.priority}"></div>
                 <div class="timeline__card">
                   <div class="timeline__meta">
-                    <span class="badge badge--${a.priority === 'alta' ? 'danger' : a.priority === 'media' ? 'warning' : 'info'}">${a.priority === 'alta' ? '🔴 Urgente' : a.priority === 'media' ? '⚠️ Media' : 'ℹ️ Info'}</span>
+                    <span class="badge badge--${a.priority === 'alta' ? 'danger' : a.priority === 'media' ? 'warning' : 'info'}">${a.priority === 'alta' ? 'Urgente' : a.priority === 'media' ? 'Media' : 'Info'}</span>
                     <span class="timeline__date">${UI.formatDate(a.date)}</span>
                   </div>
                   <h4 class="timeline__title">${UI.escapeHTML(a.title)}</h4>
