@@ -1857,6 +1857,13 @@ function init() {
   // Initialize theme
   UI.initTheme();
 
+  // Si hay datos semilla antiguos (con nombres reales previos), forzamos limpieza
+  const existingUsers = StorageService.get('users') || [];
+  const hasLegacyData = existingUsers.some(u => u.name.includes('Carlos') || u.name.includes('Ana García') || u.name.includes('Pedro Ramírez'));
+  if (hasLegacyData) {
+    StorageService.clear();
+  }
+
   // Seed data if first launch
   StorageService.seedIfEmpty();
 
